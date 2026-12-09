@@ -1,33 +1,36 @@
 # Hypothesis & Success Metrics (Module 3)
 
-> **Module 3 · ★ Deliverable 3.** Repo file `03-analytics/hypothesis-and-metrics.md`, part of your submission.
-> Do the lab in the **Module 3 · Lab Guide** (linked from the Module 3 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
-
 ## Pre-work · Hypothesis check
-- **Role: who you are solving for (from Module 2):** _(not filled in)_
-- **Goal: what this user is ultimately trying to achieve:** _(not filled in)_
-- **Friction / moment of misery: the specific pain blocking their goal:** _(not filled in)_
-- **Current workaround: the external tool or manual process they rely on (Module 2):** _(not filled in)_
-- **Problem hook: your one-sentence framing of the business crisis (Module 1):** _(not filled in)_
-- **Value proposition: the outcome your initiative promised to deliver (Module 1):** _(not filled in)_
+- **Role , who you are solving for (from M2):** A three-year delivery driver who completes dozens of stops per shift, often outdoors and one-handed.
+- **Goal , what this user is ultimately trying to achieve:** Mark each stop delivered and move to the next one quickly, without touching anything he doesn't need.
+- **Friction / moment of misery , the specific pain blocking their goal:** t a rainy doorstep with a package in one hand, he must tap through three screens to mark a stop delivered, so he has started texting his dispatcher instead. The app has become something he works around rather than works in.
+- **Current workaround , the external tool or manual process they rely on (M2):** Phone text messaging (to the dispatcher), a paper manifest as a backup (supported by UXR-12, where 5 of 7 drivers keep one), and repeated photo retakes inside the app (supported by UXR-07 and BUG-2061). Only the texting is documented for Diego himself (UXR-01); the others come from other drivers in the same research
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** Dispatchers are abandoning RouteLogic’s cumbersome workflows when speed matters most, putting its largest customer—and its position as the fleet’s operating platform—at risk
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For Frontline workers, we will RouteLogic Velocity gives dispatchers a faster, focused workspace for managing live fleet operations, while keeping enterprise capabilities available when needed. because It is urgent because frontline usage is falling and RouteLogic’s largest customer is already trialing a simpler competitor..
 
 ## Read your data snapshots
-- **Funnel data: does it confirm your Module 2 friction point?:** _(not filled in)_
-- **Retention patterns: do they match the workaround your persona used?:** _(not filled in)_
-- **LTV gap and content mix: do they confirm the moment of misery your persona described?:** _(not filled in)_
-- **Tool adoption: does low adoption confirm your persona is burdened by tools they do not use?:** _(not filled in)_
-- **Workflow data: does it match the manual process you documented in Module 2?:** _(not filled in)_
-- **CSAT heatmap: which cell maps most directly to your persona's friction?:** _(not filled in)_
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _(not filled in)_
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _(not filled in)_
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _(not filled in)_
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** Mostly yes. Drivers use only three features and ignore the rest. AI ETAs is used by just 11%. Drivers told us every update adds a button and nothing gets removed (UXR-11). The extra features also bury Mark Delivered and Start Route (BUG-2079), so the clutter does slow Diego down.
+
+Scheduling at 42% doesn't match my moment of misery. Mine is about the three-tap Mark Delivered and late dispatch updates, not scheduling. Nothing in our research links the two, so it's a separate gap to look into.
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** No, this data doesn't explain Diego's hack. Diego's problem is the three taps to mark a stop delivered, and he texts his dispatcher to get around it. This table is about coordinators, and it has no "mark delivered" step at all.
+
+The biggest delays here are compliance checks (14.6 minutes against 3), shift handoff and the daily report. None of those is where Diego struggles.
+
+It fits the dispatcher better. Route assignment takes 8.2 minutes against 4, and only 71% of coordinators get through it. That matches what we heard: drivers override the optimizer and dispatchers fall back on WhatsApp.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** Closest cell: Drivers × Core Dispatch (4.3). Marking a stop delivered is core dispatch work, so Diego's problem should show up here. But 4.3 is a high score, so it doesn't show his pain. I think the score is an average for the whole group of features, so one bad step, like the three-tap Mark Delivered, gets hidden.
+
+The NPS drop shows why this is urgent. Coordinator NPS fell from +18 to -12. Time lost to workarounds went from about 9 to 31 minutes a day. Four of five accounts now name complexity as a reason to leave, up from one of eight. Managers still love Reporting (4.5) while the frontline struggles. That is my hook: RouteLogic is turning into a back-office tool.
 
 ## Step 3 · Craft your hypothesis
-- **Qualitative evidence (Module 2): the specific friction for your persona:** _(not filled in)_
-- **Quantitative evidence (Module 3): the metric or data point that confirms the pain, with the number:** _(not filled in)_
-- **Persona: role, goal and the friction you confirmed:** _(not filled in)_
-- **Problem you are solving: one sentence on the friction this initiative removes:** _(not filled in)_
-- **Strategic outcome: the behavior change you expect, and how it maps to retention, revenue or churn:** _(not filled in)_
-- **Primary success metric: the leading indicator that tells you the gap is closing:** _(not filled in)_
-- **Guardrail metric: the metric that must not drop:** _(not filled in)_
-- **Decision window: how much time or data before you scale, pivot or kill:** _(not filled in)_
-- **Your full hypothesis sentence: name the metric, the persona and the outcome:** _(not filled in)_
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** Diego: "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." (UXR-01)
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Time lost to manual workarounds rose from about 9 to 31 minutes a day. Coordinator NPS fell from +18 to -12. Four of five accounts now cite complexity as a reason to leave, up from one of eight.
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** A three-year delivery driver who wants to mark each stop delivered quickly, without touching anything he doesn't need. He is stuck with three taps across three screens, so he texts his dispatcher instead.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Drivers can't close a stop quickly with one hand, so the real work moves into texts and the app stops being the source of truth.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Drivers complete stops in the app instead of by text, so dispatch data is accurate and frontline usage recovers. That lowers the risk that accounts leave for a simpler competitor and protects renewals.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Share of stops marked delivered in the app, instead of by text or other workarounds. Suggested target: taps to mark delivered drop from 3 to 1.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Manager Reporting satisfaction stays at or above 4.0 (it is 4.5 now), so simplifying the frontline doesn't hurt the admin features customers bought.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** A 6-week pilot with one or two accounts. Scale if in-app completion rises and workaround time falls. Pivot if usage doesn't move. Kill if there's no change after the full window.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on Diego's quote that he taps through three screens at a rainy doorstep and texts his dispatcher instead (UXR-01), and on time lost to workarounds rising from about 9 to 31 minutes a day, I believe that making Mark Delivered one tap for drivers will result in delivery updates moving back into RouteLogic, as measured by a 30% increase in stops marked delivered in the app. I will protect manager Reporting satisfaction at 4.0 or higher and will make a go/no-go decision after a 6-week pilot.
