@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RouteLogic Velocity: 6-week pilot roadmap</title>
+<meta name="claude:search" content="Six-week pilot roadmap for RouteLogic Velocity with a four-person team. Shows the baseline, one-tap Mark Delivered, driver alerts, live pilot, optional fill-ins and a week 6 go, pivot or kill decision, plus the features left off the roadmap.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14202B;
+  --road:#26333F;
+  --steel:#566573;
+  --mist:#E8EDF0;
+  --card:#FFFFFF;
+  --line:#CBD5DC;
+  --hivis:#FFC72C;
+  --hivis-deep:#7A5A00;
+  --win-bg:#E3F1E8;
+  --win-ink:#1E5B36;
+  --pain-bg:#FBE9E7;
+  --pain-ink:#8E2B1F;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.page{max-width:1200px;margin:0 auto;padding:36px 28px 40px}
+
+header{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end;margin-bottom:26px}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1;margin:0 0 10px}
+.sub{margin:0;color:var(--steel);max-width:56ch}
+.brief{margin:0;padding:14px 16px;border-left:6px solid var(--hivis);background:var(--card);font-size:14px;line-height:1.5}
+.brief p{margin:0}.brief p+p{margin-top:6px}.brief b{font-weight:600}
+
+.board{background:var(--card);border-radius:6px;border-top:4px solid var(--road);padding:18px 18px 20px;overflow-x:auto}
+.gantt{min-width:720px;display:grid;grid-template-columns:210px repeat(6,1fr);gap:8px 6px;align-items:center}
+.wk{font-family:var(--head);font-weight:700;font-size:18px;text-align:center;padding-bottom:6px;border-bottom:3px solid var(--road)}
+.rl{font-size:15px;font-weight:600;line-height:1.25}
+.rl small{display:block;font-weight:400;font-size:13px;color:var(--steel)}
+.bar{border-radius:5px;padding:9px 12px;font-size:14px;line-height:1.3;font-weight:500}
+.main{background:var(--hivis);color:var(--ink)}
+.sec{background:var(--road);color:#fff}
+.fill{border:2px dashed var(--steel);color:var(--steel);background:transparent}
+.gate{background:var(--win-bg);color:var(--win-ink);font-weight:600;text-align:center;border-radius:5px;padding:9px 6px;font-size:14px}
+.sp{min-height:1px}
+
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.cols h2{font-family:var(--head);font-weight:700;font-size:24px;margin:0 0 8px}
+.box{background:var(--card);border-radius:6px;padding:14px 16px;font-size:15px;line-height:1.45}
+.box ul{margin:0;padding-left:18px}
+.box li+li{margin-top:5px}
+.go{background:var(--win-bg);color:var(--win-ink)}
+.kill{background:var(--pain-bg);color:var(--pain-ink)}
+.box b{font-weight:600}
+
+.cut{margin-top:22px}
+.cut h2{font-family:var(--head);font-weight:700;font-size:24px;margin:0 0 8px}
+.cutgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.cutgrid div{background:var(--card);border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.4;border-left:4px solid var(--line)}
+.cutgrid b{display:block;font-weight:600}
+.cutgrid span{color:var(--steel)}
+.foot{margin:18px 0 0;font-size:13px;color:var(--steel)}
+
+@media (max-width:960px){
+  header{grid-template-columns:1fr;gap:18px}
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){.page{padding:24px 16px 32px}}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;font-size:12px}
+  .page{padding:0;max-width:none}
+  h1{font-size:30px}
+  header{margin-bottom:10px}
+  .board{padding:10px;overflow:visible}
+  .gantt{min-width:0;gap:6px 4px}
+  .bar,.rl,.gate{font-size:11px}
+  .cols{margin-top:12px}.cols h2,.cut h2{font-size:18px}
+  .box{font-size:11px;padding:8px 10px}
+  .cut{margin-top:12px}.cutgrid div{font-size:10px;padding:6px 8px}
+  .main,.sec,.gate,.go,.kill,.brief{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .foot{font-size:10px;margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>RouteLogic Velocity: 6-week pilot roadmap</h1>
+    <p class="sub">A four-person team makes Mark Delivered a single tap for drivers like Diego, then checks whether delivery updates move back into the app.</p>
+  </div>
+  <div class="brief">
+    <p><b>Primary metric:</b> share of stops marked delivered in-app, targeting a 30% increase.</p>
+    <p><b>Guardrail:</b> manager Reporting satisfaction stays at 4.0 or higher (4.5 today).</p>
+  </div>
+</header>
+
+<main>
+<section class="board" aria-label="Six-week roadmap">
+  <div class="gantt">
+    <div></div>
+    <div class="wk">Week 1</div><div class="wk">Week 2</div><div class="wk">Week 3</div><div class="wk">Week 4</div><div class="wk">Week 5</div><div class="wk">Week 6</div>
+
+    <div class="rl">Baseline<small>in-app vs text completion</small></div>
+    <div class="bar sec" style="grid-column:2 / span 1">Instrument</div>
+    <div class="sp" style="grid-column:3 / span 4"></div>
+
+    <div class="rl">B11 One-tap Mark Delivered<small>Value 5 · Effort 2</small></div>
+    <div class="bar main" style="grid-column:2 / span 3">Build, then ship to pilot accounts</div>
+    <div class="sp" style="grid-column:5 / span 2"></div>
+
+    <div class="rl">B6 Driver alert notifications<small>Value 3 · Effort 2</small></div>
+    <div class="sp" style="grid-column:2 / span 2"></div>
+    <div class="bar main" style="grid-column:4 / span 2">Route-change push alerts</div>
+    <div class="sp" style="grid-column:6 / span 1"></div>
+
+    <div class="rl">Pilot live<small>1–2 accounts</small></div>
+    <div class="sp" style="grid-column:2 / span 3"></div>
+    <div class="bar sec" style="grid-column:5 / span 2">Measure against baseline</div>
+
+    <div class="rl">Fill-ins if capacity<small>B3, B9, B10</small></div>
+    <div class="sp" style="grid-column:2 / span 4"></div>
+    <div class="bar fill" style="grid-column:6 / span 1">Only if spare</div>
+
+    <div class="rl">Decision</div>
+    <div class="sp" style="grid-column:2 / span 5"></div>
+    <div class="gate" style="grid-column:7 / span 1">Go / pivot / kill</div>
+  </div>
+</section>
+
+<section class="cols" aria-label="Decision rules">
+  <div class="box go">
+    <h2>Go</h2>
+    <ul>
+      <li>In-app delivery share up about 30%.</li>
+      <li>Reporting satisfaction at 4.0 or higher.</li>
+      <li>Workaround time falling.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>Pivot</h2>
+    <ul>
+      <li>Share rises but misses the target.</li>
+      <li>Adjust the flow, use driver alert learnings and rerun.</li>
+    </ul>
+  </div>
+  <div class="box kill">
+    <h2>Kill</h2>
+    <ul>
+      <li>No movement in in-app share after the full six weeks.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cut" aria-labelledby="cut-h">
+  <h2 id="cut-h">Not on this roadmap</h2>
+  <div class="cutgrid">
+    <div><b>B1 Compliance Checklist</b><span>Value 2, effort 4. Real coordinator pain, but not Diego’s.</span></div>
+    <div><b>B2 Report Auto-Fill</b><span>Value 1, effort 4. Drivers barely use reporting.</span></div>
+    <div><b>B4 Mobile Coordinator Dashboard</b><span>Value 2, effort 5. Too big for four people in six weeks.</span></div>
+    <div><b>B7 AI ETA Display</b><span>Value 1, effort 4. Only 11% of drivers use ETAs, and it adds noise.</span></div>
+    <div><b>B8 Fleet Analytics</b><span>Value 1, effort 5. A Sales ask that adds more back-office.</span></div>
+    <div><b>B5 Step Progress Indicator</b><span>Value 1, effort 1. Easy, but changes nothing for the metric.</span></div>
+  </div>
+</section>
+</main>
+
+<p class="foot">B11 One-tap Mark Delivered is an addition to the course backlog (from BUG-2055). Week placement and the 30% target are estimates to confirm with engineering. The 6-week window and team of four are the pilot constraints.</p>
+
+</div>
+</body>
+</html>
