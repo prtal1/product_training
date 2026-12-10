@@ -1,24 +1,20 @@
 # Roadmap, PRD & Prototype (Module 4)
 
-> **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md`, part of your submission.
-> Do the lab in the **Module 4 · Lab 1 Guide** (linked from the Module 4 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Lab 2 PRD sprint lands in `prd-and-prototype.md`.)
-
 ## Your strategic anchors
-- **Persona (Module 2): who are you solving for?:** _(not filled in)_
-- **Primary success metric (Module 3): your leading indicator:** _(not filled in)_
-- **Moment of misery (Module 2): the specific friction blocking the goal:** _(not filled in)_
-- **Guardrail metric (Module 3): what must not drop or break:** _(not filled in)_
+- **Persona (M2), who are you solving for?:** A three-year delivery driver who completes dozens of stops per shift, often outdoors and one-handed.
+- **Primary success metric (M3), your leading indicator:** Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number: Time lost to manual workarounds rose from about 9 to 31 minutes a day. Coordinator NPS fell from +18 to -12. Four of five accounts now cite complexity as a reason to leave, up from one of eight
+- **Moment of misery (M2), the specific friction blocking the goal:** Diego: "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." (UXR-01)
+- **Guardrail metric (M3), what must not drop or break:** Manager Reporting satisfaction stays at or above 4.0 (it is 4.5 now), so simplifying the frontline doesn't hurt the admin features customers bought.
 
 ## Scan the backlog & set a human baseline
-- **Your instinctive "quick wins" before touching the AI (2 to 3 feature IDs and why):** _(not filled in)_
+- **My instinctive “quick wins” before touching the AI (2 to 3 feature IDs + why):** B1
 
 ## Audit, override & decide
-- **Where you overrode the AI (feature, old and new score, why):** _(not filled in)_
-- **Did the AI over-value a Sales or Engineering request your Module 2 interviews do not support?:** _(not filled in)_
-- **Did it underweight something your Module 3 cohort or funnel data strongly supports?:** _(not filled in)_
+- **Where did you override the AI? (feature + old vs. new score + why):** AI was correct
+- **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** No
+- **Did it underweight something your M3 cohort/funnel data strongly supports?:** Noi
 
 ## Generate your interactive roadmap
-- **Your "Now" lane: the 2 to 3 quick wins you will build first:** _(not filled in)_
-- **What you cut, and the "no" you are protecting the scope from:** _(not filled in)_
-- **Prototype or roadmap screenshot link:** _(not filled in)_
+- **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** B3, B6,  B5
+- **What I cut, and the “no” I’m protecting the scope from:** B2,B7,B8
+- **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/prtal1/product_training/blob/main/04-roadmap/roadmap.html
