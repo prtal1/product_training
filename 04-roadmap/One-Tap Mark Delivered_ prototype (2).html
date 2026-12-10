@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-Tap Mark Delivered: prototype</title>
+<meta name="claude:search" content="Interactive prototype of RouteLogic Velocity's One-Tap Mark Delivered feature. A driver opens today's route, taps one large Delivered button on the current stop, sees an instant confirmation and a simulated dispatcher board, and moves to the next stop. Includes a small test panel for timing and duplicate taps. Uses sample data only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#E8EDF0;--surface:#fff;--ink:#14202B;--mut:#566573;--line:#CBD5DC;--acc:#FFC72C;--ok-bg:#E3F1E8;--ok:#1E5B36;--road:#26333F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F161C;--surface:#1B2630;--ink:#EEF2F5;--mut:#9FB0BD;--line:#34444F;--ok-bg:#1E3A2A;--ok:#9AD9B4;--road:#0B1217;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F161C;--surface:#1B2630;--ink:#EEF2F5;--mut:#9FB0BD;--line:#34444F;--ok-bg:#1E3A2A;--ok:#9AD9B4;--road:#0B1217;color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.4}
+body{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 12px 28px}
+.phone{width:100%;max-width:390px;min-height:640px;background:var(--surface);border:2px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.scr{flex:1;display:flex;flex-direction:column;padding:18px 18px 18px;gap:12px}
+h1{font-size:24px;margin:0}
+.mut{color:var(--mut);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px;font-size:18px}
+.sp{flex:1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.big{width:100%;min-height:80px;border:0;border-radius:14px;background:var(--acc);color:#14202B;font-size:26px;font-weight:700}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:15px;padding:10px;align-self:center}
+.back{background:none;border:0;font-size:15px;padding:6px 0;text-align:left;color:var(--mut)}
+.check{width:84px;height:84px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-size:48px;display:flex;align-items:center;justify-content:center;align-self:center}
+.ctr{text-align:center}
+.ok{color:var(--ok);font-weight:600}
+.board{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;justify-content:space-between;gap:8px}
+.chip{border-radius:10px;padding:1px 8px;font-size:12px;background:var(--line);color:var(--mut);white-space:nowrap}
+.chip.d{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.prompt{display:flex;gap:8px;justify-content:center;align-items:center;font-size:14px}
+.prompt button{border:1px solid var(--line);background:none;border-radius:8px;padding:8px 12px}
+.panel{width:100%;max-width:390px;font-size:13px;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.panel b{color:var(--ink)}
+.panel div{display:flex;gap:8px;flex-wrap:wrap}
+.panel button{border:1px solid var(--line);background:none;border-radius:8px;padding:6px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {useState}=React,h=React.createElement,N=42;
+const ST=["Birch Lane","Harbor Road","Elm Street","Mill Court","Cedar Avenue","Quay Street","Linden Way","Park Row"];
+const NT=["Leave at side door","Ring bell twice","Hand to resident","Loading dock at rear","Safe place: porch","No signature needed"];
+const stop=i=>({n:i+1,addr:(10+(i*7)%90)+" "+ST[i%8],note:NT[i%6]});
+const T=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+const init={screen:"route",i:0,log:[],photo:{},prompt:true,doneAt:0,openedAt:0,secs:null,dup:0};
+
+function App(){
+  const [s,setS]=useState(init);
+  const cur=stop(s.i),count=s.log.length,entry=s.log.find(e=>e.i===s.i);
+  const go=p=>setS(x=>({...x,...p}));
+  const advance=i=>setS(x=>x.screen==="done"&&x.i===i?(i+1>=N?{...x,screen:"end"}:{...x,screen:"stop",i:i+1,openedAt:Date.now()}):x);
+  const open=()=>go({screen:"stop",openedAt:Date.now()});
+  const deliver=()=>{
+    if(s.screen!=="stop"||entry){go({dup:s.dup+1});return}
+    const t=Date.now(),i=s.i;
+    setS(x=>({...x,screen:"done",log:[...x.log,{i,t,sent:false}],doneAt:t,prompt:true,secs:(t-x.openedAt)/1000}));
+    setTimeout(()=>setS(x=>({...x,log:x.log.map(e=>e.i===i?{...e,sent:true}:e)})),700);
+    setTimeout(()=>advance(i),2000);
+  };
+  const skip=()=>{if(Date.now()-s.doneAt<1000){go({dup:s.dup+1});return}advance(s.i)};
+  const togglePhoto=()=>setS(x=>({...x,photo:{...x.photo,[x.i]:!x.photo[x.i]}}));
+
+  let body;
+  if(s.screen==="route"){
+    body=h("div",{className:"scr"},
+      h("div",null,h("h1",null,"Today’s Route"),h("div",{className:"mut"},"Stop "+(s.i+1)+" of "+N)),
+      h("div",{className:"bar"},h("i",{style:{width:(count/N*100)+"%"}})),
+      h("div",{className:"card"},h("b",null,cur.addr),h("span",{className:"mut"},cur.note)),
+      h("div",{className:"sp"}),
+      h("button",{className:"big",onClick:open},count?"Continue Route":"Start Route"));
+  }else if(s.screen==="stop"){
+    body=h("div",{className:"scr"},
+      h("button",{className:"back",onClick:()=>go({screen:"route"})},"← Back"),
+      h("div",null,h("div",{className:"mut"},"Stop "+cur.n+" of "+N),h("h1",null,cur.addr),h("div",{className:"mut"},cur.note)),
+      h("div",{className:"sp"}),
+      h("button",{className:"link",onClick:togglePhoto},s.photo[s.i]?"Photo added (sample). Tap to remove":"Add photo (optional)"),
+      h("button",{className:"big",onClick:deliver},"Delivered"));
+  }else if(s.screen==="done"){
+    const rows=s.log.slice(-3).reverse();
+    body=h("div",{className:"scr",onClick:skip},
+      h("div",{className:"check","aria-hidden":"true"},"✓"),
+      h("div",{className:"ctr"},h("h1",null,"Delivered"),h("div",null,cur.addr),h("div",{className:"mut"},T(entry.t))),
+      h("div",{className:"ctr ok",role:"status"},entry.sent?"Sent to dispatcher":"Sending…"),
+      s.prompt&&h("div",{className:"prompt",onClick:e=>e.stopPropagation()},
+        s.photo[s.i]?h("span",null,"Photo added (sample)"):h("span",null,"Add proof photo?"),
+        !s.photo[s.i]&&h("button",{onClick:togglePhoto},"Add photo"),
+        h("button",{onClick:()=>go({prompt:false})},"Skip")),
+      h("div",{className:"board"},h("div",{className:"mut"},"Dispatcher board (simulated)"),
+        rows.map(e=>h("div",{className:"row",key:e.i},h("span",null,"Stop "+(e.i+1)+" · "+stop(e.i).addr),h("span",{className:"chip d"},"Delivered "+T(e.t)))),
+        s.i+1<N&&h("div",{className:"row"},h("span",null,"Stop "+(s.i+2)+" · "+stop(s.i+1).addr),h("span",{className:"chip"},"Pending"))),
+      h("div",{className:"sp"}),
+      h("div",{className:"ctr mut"},"Next stop loads in 2 seconds. Tap to skip."));
+  }else{
+    body=h("div",{className:"scr"},
+      h("div",{className:"sp"}),
+      h("div",{className:"check","aria-hidden":"true"},"✓"),
+      h("div",{className:"ctr"},h("h1",null,"Route complete"),h("div",null,count+" of "+N+" stops delivered")),
+      h("div",{className:"sp"}),
+      h("button",{className:"big",onClick:()=>setS(init)},"Start over"));
+  }
+
+  return h(React.Fragment,null,
+    h("main",{className:"phone"},body),
+    h("section",{className:"panel","aria-label":"Prototype test panel"},
+      h("div",null,h("b",null,"Test panel"),"(prototype only, sample data)"),
+      h("div",null,"Taps to complete a stop: ",h("b",null,"1")),
+      h("div",null,"Time on stop screen: ",h("b",null,s.secs==null?"–":s.secs.toFixed(1)+" s")),
+      h("div",null,"Delivered: ",h("b",null,count+" of "+N)," · Duplicate taps ignored: ",h("b",null,s.dup)),
+      h("div",null,h("button",{onClick:()=>setS(x=>({...x,screen:"route",i:40}))},"Jump to stop 41"),h("button",{onClick:()=>setS(init)},"Reset"))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>
