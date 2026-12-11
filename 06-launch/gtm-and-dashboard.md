@@ -1,36 +1,32 @@
-# GTM Launch Plan & Success Dashboard (Module 6)
+# GTM Launch Plan, RouteLogic (B2B)
 
-> **Module 6 · ★ Deliverable 6.** Repo file `06-launch/gtm-and-dashboard.md`, part of your submission.
-> Do the lab in the **Module 6 · Lab Guide** (linked from the Module 6 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **GTM Launch Plan & Success Dashboard** slide of your Module 6 final deck.
+| Field | Value |
+|---|---|
+| Feature | B10 In-App Coordinator Training : It helps onboarding (BUG-2090), but for coordinators, not Diego. |
+| Goal | Engagement |
+| Launch tier | S, Minimal |
 
-## Get your prior work ready
-- **The feature you are launching, from your Module 4 PRD (one feature, not a list):** _(not filled in)_
-- **What your Module 5 experiment told you (shipped or iterating), the evidence behind the launch:** _(not filled in)_
-- **Your persona (from Module 2), which anchors your audience:** _(not filled in)_
+## Goal & Audience
+- **Goal:** Engagement, Goal: Diego can mark a stop delivered in one tap, so delivery updates move back into RouteLogic instead of into texts.
+- **Target audience:** Drivers
 
-## Set your goal, then your audience
-- **Primary GTM goal: awareness, engagement or conversion:** _(not filled in)_
-- **Why this goal, for this feature, right now?:** _(not filled in)_
-- **Target audience: the specific segment your goal implies:** _(not filled in)_
+## Launch Tier
+- **S, Minimal**, New coordinators only. It doesn't touch drivers or managers, and not even existing coordinators.
 
-## Size your launch
-- **Launch tier: S (minimal), M (targeted), L (multi-channel) or XL (full GTM):** _(not filled in)_
-- **Justification: reach, revenue impact and what silence would risk:** _(not filled in)_
-- **Is this a launch or a release?:** _(not filled in)_
+## Channels
+1. **Owned: In-app notice on first open of the Current Stop screen: "Delivered is now one tap."**
+2. **Owned: Customer success briefing (a short call or email) with a before and after: 3 taps to 1**
+3. **Earned: A ready-to-forward message that dispatchers can paste into their own driver groups**
 
-## Choose your top three channels and plan assets
-- **Channel 1: owned, earned or paid, and why it reaches your audience:** _(not filled in)_
-- **Channel 2: owned, earned or paid, and why:** _(not filled in)_
-- **Channel 3: owned, earned or paid, and why:** _(not filled in)_
-- **Enablement and assets: what Sales, CS and Support need, plus the assets to build:** _(not filled in)_
+## Enablement & Assets
+Customer success needs a one-page pilot brief and a 3-taps-to-1 before and after, plus a dispatcher note and an account email. Support needs a short FAQ with known limits (no photo after Delivered, "Not sent yet"), and Sales only needs a 3-sentence talk track.
 
-## Make it executable
-- **Ownership: a named owner per key activity:** _(not filled in)_
-- **Budget and resource gaps:** _(not filled in)_
-- **Timeline: Phase 1 beta, Phase 2 launch moment, Phase 3 post-launch:** _(not filled in)_
+## Ownership, Budget & Timeline
+- **Ownership & budget:** Owners: you (PM) own the in-app notice, baseline and Week 6 decision. The CS lead owns account outreach, the dispatcher briefing and the forwardable message, and the Support lead owns the FAQ.
+Cost and gaps: no extra spend expected, but completion tracking doesn't exist yet and the before and after visual needs about a day of designer time.
+- **Timeline:** Phase 1, beta (weeks 1 to 2): build, start baseline tracking, test with a few friendly drivers, and prepare the FAQ and visual. Phase 2, launch (week 3): ship to the 1 to 2 pilot accounts with the in-app notice, dispatcher briefing and account email. Phase 3, post-launch (weeks 4 to 6): track in-app share against the baseline, then make the go, pivot or kill call in week 6.
 
-## Define how you'll know it worked
-- **Success metrics: 2 to 3 that match your GTM goal:** _(not filled in)_
-- **Bad signal to watch for:** _(not filled in)_
-- **Most likely post-launch decision (double down, iterate, pivot or deprioritize) and what would trigger it:** _(not filled in)_
+## Success Metrics
+- **Metrics:** Primary: share of stops marked delivered in-app, up 30% on the week 1 baseline (a working target), with manager Reporting satisfaction held at 4.0 or higher as the guardrail. Leading signals: pilot drivers completing stops in one tap by week 4 and fewer "I texted instead" reports; don't judge it on notice views, which only measure awareness.
+- **Bad signal to watch for:** Drivers who still text the dispatcher after the one-tap launch, so in-app share stays flat even though the notice was seen.
+- **Likely post-launch decision:** Most likely: pivot. In-app share probably rises but misses the 30% target, because the offline queue and photo-after-completion are left out. So the likeliest next step is to promote those and rerun.
